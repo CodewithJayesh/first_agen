@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Compass, 
   Send, 
@@ -7,7 +8,7 @@ import {
 import { GithubIcon, TwitterIcon, LinkedinIcon, DiscordIcon } from './SocialIcons';
 import './Footer.css';
 
-export default function Footer({ onNavigate }) {
+export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -30,14 +31,14 @@ export default function Footer({ onNavigate }) {
         <div className="footer-top-grid">
           {/* Brand Col */}
           <div className="footer-brand-info">
-            <div className="footer-brand-logo">
+            <Link to="/" className="footer-brand-logo" style={{ textDecoration: 'none' }}>
               <div className="brand-icon-box">
                 <Compass size={20} />
               </div>
               <div className="brand-name">
                 AURA <span>//</span> NEXUS
               </div>
-            </div>
+            </Link>
             <p className="footer-desc">
               Pioneering hyper-speed web platforms, cloud micro-architectures, and transparent intelligent agent systems for modern enterprises.
             </p>
@@ -62,29 +63,29 @@ export default function Footer({ onNavigate }) {
             <h4 className="footer-col-title">Navigation</h4>
             <ul className="footer-links-list">
               <li>
-                <button className="footer-link" onClick={() => onNavigate('home')}>
+                <Link to="/" className="footer-link">
                   Home
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="footer-link" onClick={() => onNavigate('about')}>
+                <Link to="/about" className="footer-link">
                   About Us
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="footer-link" onClick={() => onNavigate('services')}>
+                <Link to="/services" className="footer-link">
                   Services & Solutions
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="footer-link" onClick={() => onNavigate('portfolio')}>
+                <Link to="/portfolio" className="footer-link">
                   Case Studies & Work
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="footer-link" onClick={() => onNavigate('contact')}>
+                <Link to="/contact" className="footer-link">
                   Contact & Support
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -93,11 +94,11 @@ export default function Footer({ onNavigate }) {
           <div>
             <h4 className="footer-col-title">Solutions</h4>
             <ul className="footer-links-list">
-              <li><span className="footer-link">Full-Stack React Engineering</span></li>
-              <li><span className="footer-link">Autonomous Agent Orchestration</span></li>
-              <li><span className="footer-link">Zero-Latency Cloud API</span></li>
-              <li><span className="footer-link">Glassmorphic Design Systems</span></li>
-              <li><span className="footer-link">Distributed Micro-Frontends</span></li>
+              <li><Link to="/services" className="footer-link">Full-Stack React Engineering</Link></li>
+              <li><Link to="/services" className="footer-link">Autonomous Agent Orchestration</Link></li>
+              <li><Link to="/services" className="footer-link">Zero-Latency Cloud API</Link></li>
+              <li><Link to="/services" className="footer-link">Glassmorphic Design Systems</Link></li>
+              <li><Link to="/services" className="footer-link">Distributed Micro-Frontends</Link></li>
             </ul>
           </div>
 
