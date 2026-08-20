@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -9,9 +10,9 @@ import {
   Globe2, 
   Layers, 
   Activity, 
-  CheckCircle2,
-  Lock,
-  Code2
+  CheckCircle2, 
+  Lock, 
+  Code2 
 } from 'lucide-react';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
@@ -20,8 +21,9 @@ import StatCard from '../components/common/StatCard';
 import FeatureCard from '../components/common/FeatureCard';
 import './Home.css';
 
-export default function Home({ onNavigate, onOpenConsultModal }) {
+export default function Home({ onOpenConsultModal }) {
   const [activeTab, setActiveTab] = useState('react');
+  const navigate = useNavigate();
 
   const demoSnippets = {
     react: {
@@ -90,7 +92,7 @@ export default {
                 variant="primary" 
                 size="lg" 
                 icon={Sparkles}
-                onClick={() => onNavigate('services')}
+                onClick={() => navigate('/services')}
                 id="hero-explore-btn"
               >
                 Explore Solutions
@@ -100,7 +102,7 @@ export default {
                 size="lg" 
                 icon={ArrowRight}
                 iconPosition="right"
-                onClick={() => onNavigate('portfolio')}
+                onClick={() => navigate('/portfolio')}
                 id="hero-portfolio-btn"
               >
                 View Live Projects
@@ -144,22 +146,22 @@ export default {
 
               <div className="demo-content-body">
                 <div>
-                  <h3 style={{ fontSize: '1.4rem', color: '#ffffff', marginBottom: '0.75rem' }}>
+                  <h3 style={{ fontSize: '1.4rem', color: 'var(--text-highlight)', marginBottom: '0.75rem' }}>
                     {demoSnippets[activeTab].title}
                   </h3>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '1.5rem' }}>
                     {demoSnippets[activeTab].desc}
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#a5b4fc' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--accent-indigo)' }}>
                       <CheckCircle2 size={16} color="#34d399" />
                       <span>Zero-bundle overhead & sub-50ms HMR update</span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#a5b4fc' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--accent-indigo)' }}>
                       <CheckCircle2 size={16} color="#34d399" />
                       <span>Hardware-accelerated CSS glassmorphism</span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#a5b4fc' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--accent-indigo)' }}>
                       <CheckCircle2 size={16} color="#34d399" />
                       <span>Production-ready scalable modular architecture</span>
                     </div>
@@ -232,42 +234,42 @@ export default {
               description="Native ESM-based instant dev server with optimized rollup production builds and lightning hot reloading."
               icon={Zap}
               color="cyan"
-              onAction={() => onNavigate('services')}
+              onAction={() => navigate('/services')}
             />
             <FeatureCard 
               title="0-Opacity Glassmorphism"
               description="Complete transparent UI elements layered seamlessly over dynamic ambient glow orbs with backdrop filters."
               icon={Layers}
               color="indigo"
-              onAction={() => onNavigate('about')}
+              onAction={() => navigate('/about')}
             />
             <FeatureCard 
               title="Autonomous AI Integration"
               description="Custom intelligent agent orchestrations, automated pipelines, and generative conversational interfaces."
               icon={Cpu}
               color="pink"
-              onAction={() => onNavigate('services')}
+              onAction={() => navigate('/services')}
             />
             <FeatureCard 
               title="End-to-End Security"
               description="Isolated sandboxes, zero-trust token validation, role-based access control, and encrypted communication channels."
               icon={Lock}
               color="purple"
-              onAction={() => onNavigate('about')}
+              onAction={() => navigate('/about')}
             />
             <FeatureCard 
               title="Full-Stack Node/Express API"
               description="Clean modular REST backend architecture with route controllers, CORS protection, and instant extensibility."
               icon={Code2}
               color="cyan"
-              onAction={() => onNavigate('services')}
+              onAction={() => navigate('/services')}
             />
             <FeatureCard 
               title="Global Edge Deployment"
               description="High-availability content delivery and serverless edge functions providing ultra-low worldwide latency."
               icon={Globe2}
               color="indigo"
-              onAction={() => onNavigate('portfolio')}
+              onAction={() => navigate('/portfolio')}
             />
           </div>
         </div>
@@ -280,7 +282,7 @@ export default {
             <Badge variant="indigo" dot={true} style={{ marginBottom: '1.25rem' }}>
               Launch With Us
             </Badge>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#ffffff', marginBottom: '1rem' }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: 'var(--text-highlight)', marginBottom: '1rem' }}>
               Ready to Transform Your Digital Infrastructure?
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto 2.5rem auto' }}>
@@ -300,7 +302,7 @@ export default {
                 size="lg" 
                 icon={ArrowRight}
                 iconPosition="right"
-                onClick={() => onNavigate('contact')}
+                onClick={() => navigate('/contact')}
               >
                 Contact Engineers
               </Button>
