@@ -12,12 +12,15 @@ import {
   ChevronRight
 } from 'lucide-react';
 import Button from './Button';
+import ThemeToggle from './ThemeToggle';
 import './Header.css';
 
 export default function Header({ 
   activePage, 
   onNavigate, 
-  onOpenConsultModal 
+  onOpenConsultModal,
+  theme,
+  onToggleTheme
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -68,8 +71,11 @@ export default function Header({
           })}
         </ul>
 
-        {/* Right CTA Action */}
+        {/* Right Header Actions */}
         <div className="header-actions">
+          {/* Dark / Light Mode Toggle */}
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+
           <Button 
             variant="primary" 
             size="sm" 
@@ -113,12 +119,12 @@ export default function Header({
               </button>
             );
           })}
-          <div style={{ marginTop: '0.5rem' }}>
+          <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.75rem' }}>
             <Button 
               variant="primary" 
               size="md" 
               icon={Sparkles} 
-              style={{ width: '100%' }}
+              style={{ flexGrow: 1 }}
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenConsultModal();

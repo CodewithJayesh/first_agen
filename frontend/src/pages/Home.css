@@ -51,15 +51,14 @@
 }
 
 .demo-glass-box {
-  background: rgba(12, 15, 26, 0.4);
+  background: var(--glass-modal-bg);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border-hover);
   border-radius: var(--radius-xl);
-  box-shadow: 
-    0 25px 60px -15px rgba(0, 0, 0, 0.7),
-    0 0 50px rgba(99, 102, 241, 0.15);
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
+  transition: all 0.3s ease;
 }
 
 .demo-top-bar {
@@ -67,8 +66,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg-ultra);
 }
 
 .demo-window-dots {
@@ -104,8 +103,9 @@
 
 .demo-tab-btn.active {
   background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #a5b4fc;
+  border-color: var(--glass-border-active);
+  color: var(--accent-indigo);
+  font-weight: 600;
 }
 
 .demo-content-body {
@@ -118,15 +118,19 @@
 }
 
 .code-preview-pane {
-  background: rgba(5, 6, 10, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--code-box-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: #38bdf8;
   overflow-x: auto;
   line-height: 1.6;
+}
+
+[data-theme="light"] .code-preview-pane {
+  color: #38bdf8;
 }
 
 .stats-grid {
@@ -146,10 +150,11 @@
   padding: 4rem 2rem;
   text-align: center;
   position: relative;
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12), transparent 70%), rgba(255, 255, 255, 0.015);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15), transparent 70%), var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border-hover);
   border-radius: var(--radius-xl);
   backdrop-filter: blur(20px);
+  box-shadow: var(--glass-shadow);
 }
 
 @media (max-width: 850px) {

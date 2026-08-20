@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import BackgroundOrbs from './components/common/BackgroundOrbs';
@@ -14,6 +14,16 @@ import './App.css';
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('aura_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches 
+      ? 'light' 
+      : 'dark';
+  });
+
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
   const [consultSubmitted, setConsultSubmitted] = useState(false);
   const [consultForm, setConsultForm] = useState({
@@ -22,6 +32,16 @@ export default function App() {
     serviceInterest: 'Full-Stack React Engineering',
     notes: ''
   });
+
+  // Apply theme to document root and persist
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('aura_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
+  };
 
   const handleNavigate = (pageId) => {
     setActivePage(pageId);
@@ -95,6 +115,8 @@ export default function App() {
         activePage={activePage} 
         onNavigate={handleNavigate} 
         onOpenConsultModal={() => setIsConsultModalOpen(true)} 
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main Dynamic Page Content */}
@@ -126,7 +148,7 @@ export default function App() {
             }}>
               <CheckCircle2 size={32} color="#34d399" />
             </div>
-            <h3 style={{ color: '#ffffff', fontSize: '1.4rem', marginBottom: '0.5rem' }}>
+            <h3 style={{ color: 'var(--text-highlight)', fontSize: '1.4rem', marginBottom: '0.5rem' }}>
               Project Session Initialized!
             </h3>
             <p style={{ color: 'var(--text-muted)' }}>
@@ -140,7 +162,7 @@ export default function App() {
             </p>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem', fontWeight: 600 }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-main)', marginBottom: '0.4rem', fontWeight: 600 }}>
                 Full Name
               </label>
               <input 
@@ -154,7 +176,7 @@ export default function App() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem', fontWeight: 600 }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-main)', marginBottom: '0.4rem', fontWeight: 600 }}>
                 Corporate / Work Email
               </label>
               <input 
@@ -168,7 +190,7 @@ export default function App() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem', fontWeight: 600 }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-main)', marginBottom: '0.4rem', fontWeight: 600 }}>
                 Focus Area
               </label>
               <select 
@@ -184,7 +206,7 @@ export default function App() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem', fontWeight: 600 }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-main)', marginBottom: '0.4rem', fontWeight: 600 }}>
                 Project Objectives / Notes
               </label>
               <textarea 

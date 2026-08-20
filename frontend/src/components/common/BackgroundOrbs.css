@@ -4,7 +4,8 @@
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background-color: #07080d;
+  background-color: var(--bg-primary);
+  transition: background-color 0.4s ease;
 }
 
 .aurora-orb {
@@ -16,6 +17,11 @@
   will-change: transform, opacity;
 }
 
+[data-theme="light"] .aurora-orb {
+  opacity: 0.45;
+  filter: blur(95px);
+}
+
 .orb-1 {
   top: -10%;
   left: 15%;
@@ -23,6 +29,10 @@
   height: 550px;
   background: radial-gradient(circle, #6366f1 0%, rgba(99, 102, 241, 0) 70%);
   animation: floatOrb1 18s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .orb-1 {
+  background: radial-gradient(circle, #818cf8 0%, rgba(129, 140, 248, 0) 70%);
 }
 
 .orb-2 {
@@ -34,6 +44,10 @@
   animation: floatOrb2 22s ease-in-out infinite alternate;
 }
 
+[data-theme="light"] .orb-2 {
+  background: radial-gradient(circle, #38bdf8 0%, rgba(56, 189, 248, 0) 70%);
+}
+
 .orb-3 {
   bottom: 5%;
   left: 5%;
@@ -41,6 +55,10 @@
   height: 650px;
   background: radial-gradient(circle, #ec4899 0%, rgba(236, 72, 153, 0) 70%);
   animation: floatOrb3 20s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .orb-3 {
+  background: radial-gradient(circle, #f472b6 0%, rgba(244, 114, 182, 0) 70%);
 }
 
 .orb-4 {
@@ -52,13 +70,17 @@
   animation: floatOrb4 16s ease-in-out infinite alternate;
 }
 
+[data-theme="light"] .orb-4 {
+  background: radial-gradient(circle, #c084fc 0%, rgba(192, 132, 252, 0) 70%);
+}
+
 /* Subtle grid overlay to enhance the futuristic transparent tech aesthetic */
 .grid-mesh {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 80%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 80%, transparent 100%);

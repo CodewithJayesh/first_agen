@@ -24,19 +24,19 @@
 .stat-icon--cyan {
   background: rgba(6, 182, 212, 0.1);
   border: 1px solid rgba(6, 182, 212, 0.3);
-  color: #22d3ee;
+  color: var(--accent-cyan);
 }
 
 .stat-icon--indigo {
   background: rgba(99, 102, 241, 0.1);
   border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #818cf8;
+  color: var(--accent-indigo);
 }
 
 .stat-icon--pink {
   background: rgba(236, 72, 153, 0.1);
   border: 1px solid rgba(236, 72, 153, 0.3);
-  color: #f472b6;
+  color: var(--accent-pink);
 }
 
 .stat-trend {
@@ -52,7 +52,7 @@
 .stat-trend--pos {
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  color: var(--accent-emerald);
 }
 
 .stat-trend--neg {
@@ -65,7 +65,7 @@
   font-family: var(--font-display);
   font-size: 2.25rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-highlight);
   line-height: 1.1;
   margin-bottom: 0.35rem;
   letter-spacing: -0.02em;
