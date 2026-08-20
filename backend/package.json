@@ -1,15 +1,27 @@
 {
   "name": "backend",
-  "version": "1.0.0",
-  "description": "REST API backend service",
-  "main": "src/server.js",
+  "version": "2.0.0",
+  "description": "Aura Nexus Multi-Server Microservice Backend Architecture",
+  "main": "src/orchestrator.js",
   "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "node src/orchestrator.js",
+    "dev": "node --watch src/orchestrator.js",
+    "start:all": "node src/orchestrator.js",
+    "start:gateway": "node src/servers/gatewayServer.js",
+    "start:core": "node src/servers/coreServer.js",
+    "start:contact": "node src/servers/contactServer.js",
+    "start:ai": "node src/servers/aiServer.js"
   },
-  "keywords": ["express", "node", "api", "rest"],
-  "author": "",
+  "keywords": [
+    "express",
+    "node",
+    "microservices",
+    "api-gateway",
+    "multi-server",
+    "cluster"
+  ],
+  "author": "Aura Nexus Labs",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
