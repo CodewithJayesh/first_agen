@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Compass, 
   Menu, 
@@ -16,56 +17,49 @@ import ThemeToggle from './ThemeToggle';
 import './Header.css';
 
 export default function Header({ 
-  activePage, 
-  onNavigate, 
   onOpenConsultModal,
   theme,
   onToggleTheme
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About Us', icon: Users },
-    { id: 'services', label: 'Services', icon: Layers },
-    { id: 'portfolio', label: 'Portfolio', icon: Briefcase },
-    { id: 'contact', label: 'Contact', icon: Mail }
+    { path: '/', label: 'Home', icon: Home },
+    { path: '/about', label: 'About Us', icon: Users },
+    { path: '/services', label: 'Services', icon: Layers },
+    { path: '/portfolio', label: 'Portfolio', icon: Briefcase },
+    { path: '/contact', label: 'Contact', icon: Mail }
   ];
-
-  const handleNavClick = (pageId) => {
-    onNavigate(pageId);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <header className="header-wrapper">
       <nav className="header-nav" aria-label="Main Navigation">
         {/* Brand Identity */}
-        <div className="brand-logo" onClick={() => handleNavClick('home')}>
+        <Link to="/" className="brand-logo" onClick={() => setMobileMenuOpen(false)}>
           <div className="brand-icon-box">
             <Compass size={20} />
           </div>
           <div className="brand-name">
             AURA <span>//</span> NEXUS
           </div>
-        </div>
+        </Link>
 
         {/* Desktop Menubar Links */}
         <ul className="nav-menu">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activePage === item.id;
+            const isActive = location.pathname === item.path;
             return (
-              <li key={item.id}>
-                <button
-                  id={`nav-link-${item.id}`}
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  id={`nav-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                   className={`nav-item-btn ${isActive ? 'active' : ''}`}
-                  onClick={() => handleNavClick(item.id)}
                 >
                   <Icon size={15} />
                   <span>{item.label}</span>
-                </button>
+                </NavLink>
               </li>
             );
           })}
@@ -103,20 +97,22 @@ export default function Header({
         <div className="mobile-drawer" role="menu">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activePage === item.id;
+            const isActive = location.pathname === item.path;
             return (
-              <button
-                key={item.id}
+              <NavLink
+                key={item.path}
+                to={item.path}
                 className={`mobile-nav-btn ${isActive ? 'active' : ''}`}
-                onClick={() => handleNavClick(item.id)}
+                onClick={() => setMobileMenuOpen(false)}
                 role="menuitem"
+                style={{ textDecoration: 'none' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <Icon size={18} />
                   <span>{item.label}</span>
                 </div>
                 <ChevronRight size={16} opacity={0.6} />
-              </button>
+              </NavLink>
             );
           })}
           <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.75rem' }}>
