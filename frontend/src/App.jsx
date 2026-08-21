@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import BackgroundOrbs from './components/common/BackgroundOrbs';
+import ScrollToTop from './components/common/ScrollToTop';
 import Modal from './components/common/Modal';
 import Button from './components/common/Button';
 import Home from './pages/Home';
@@ -9,11 +11,13 @@ import AboutUs from './pages/AboutUs';
 import Services from './pages/Services';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
-import { Sparkles, Send, CheckCircle2 } from 'lucide-react';
+import NotFound from './pages/NotFound';
+import { Sparkles, CheckCircle2 } from 'lucide-react';
 import './App.css';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
+  const location = useLocation();
+
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('aura_theme');
     if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -43,11 +47,6 @@ export default function App() {
     setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleNavigate = (pageId) => {
-    setActivePage(pageId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleConsultSubmit = (e) => {
     e.preventDefault();
     setConsultSubmitted(true);
@@ -63,69 +62,35 @@ export default function App() {
     }, 2500);
   };
 
-  const renderActivePage = () => {
-    switch (activePage) {
-      case 'home':
-        return (
-          <Home 
-            onNavigate={handleNavigate} 
-            onOpenConsultModal={() => setIsConsultModalOpen(true)} 
-          />
-        );
-      case 'about':
-        return (
-          <AboutUs 
-            onNavigate={handleNavigate} 
-            onOpenConsultModal={() => setIsConsultModalOpen(true)} 
-          />
-        );
-      case 'services':
-        return (
-          <Services 
-            onNavigate={handleNavigate} 
-            onOpenConsultModal={() => setIsConsultModalOpen(true)} 
-          />
-        );
-      case 'portfolio':
-        return (
-          <Portfolio 
-            onNavigate={handleNavigate} 
-            onOpenConsultModal={() => setIsConsultModalOpen(true)} 
-          />
-        );
-      case 'contact':
-        return <Contact />;
-      default:
-        return (
-          <Home 
-            onNavigate={handleNavigate} 
-            onOpenConsultModal={() => setIsConsultModalOpen(true)} 
-          />
-        );
-    }
-  };
-
   return (
     <div className="app-layout">
-      {/* Ambient Animated Background Canvas & Orbs */}
+      {/* Dynamic Ambient Aurora Canvas & Orbs */}
       <BackgroundOrbs />
 
-      {/* Floating Menubar & Navigation Header */}
+      {/* Auto Scroll To Top on Route Transition */}
+      <ScrollToTop />
+
+      {/* Responsive Floating Menubar & Header */}
       <Header 
-        activePage={activePage} 
-        onNavigate={handleNavigate} 
         onOpenConsultModal={() => setIsConsultModalOpen(true)} 
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
-      {/* Main Dynamic Page Content */}
-      <main className="main-content page-fade-in" key={activePage}>
-        {renderActivePage()}
+      {/* Main Routed Page Content with Keyed Route Fade */}
+      <main className="main-content page-fade-in" key={location.pathname}>
+        <Routes>
+          <Route path="/" element={<Home onOpenConsultModal={() => setIsConsultModalOpen(true)} />} />
+          <Route path="/about" element={<AboutUs onOpenConsultModal={() => setIsConsultModalOpen(true)} />} />
+          <Route path="/services" element={<Services onOpenConsultModal={() => setIsConsultModalOpen(true)} />} />
+          <Route path="/portfolio" element={<Portfolio onOpenConsultModal={() => setIsConsultModalOpen(true)} />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
 
-      {/* Frosted Glass Multi-Column Footer */}
-      <Footer onNavigate={handleNavigate} />
+      {/* Frosted Multi-Column Footer */}
+      <Footer />
 
       {/* Global Quick Nexus Consultation Modal */}
       <Modal
