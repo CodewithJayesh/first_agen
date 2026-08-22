@@ -5,16 +5,15 @@ import {
   Bot, 
   ShieldCheck, 
   Target, 
-  Sparkles, 
-  Award
+  Sparkles
 } from 'lucide-react';
 import { GithubIcon, TwitterIcon, LinkedinIcon } from '../components/common/SocialIcons';
 import Badge from '../components/common/Badge';
 import GlassCard from '../components/common/GlassCard';
-import Button from '../components/common/Button';
 import './AboutUs.css';
 
-export default function AboutUs({ onNavigate, onOpenConsultModal }) {
+export default function AboutUs() {
+
   const values = [
     {
       title: 'Radical Transparency',
@@ -55,8 +54,8 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
     },
     {
       year: '2026',
-      title: 'Aura Nexus 2.0 Global Scale',
-      desc: 'Rolled out next-generation 0-opacity glass visual computing design with automated full-stack generation.'
+      title: 'Aura Atelier Spatial Computing Scale',
+      desc: 'Rolled out next-generation 0-opacity glass visual computing design with bright oil paint 60-30-10 color harmony.'
     }
   ];
 
@@ -112,8 +111,8 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
           <div className="about-grid-2">
             <GlassCard color="cyan" hover={true} style={{ padding: '2.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <Target size={28} color="#38bdf8" />
-                <h3 style={{ fontSize: '1.5rem', color: '#ffffff' }}>Our Core Mission</h3>
+                <Target size={28} color="var(--accent-cyan)" />
+                <h3 style={{ fontSize: '1.5rem', color: 'var(--text-highlight)' }}>Our Core Mission</h3>
               </div>
               <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', fontSize: '1rem' }}>
                 To empower developers, modern teams, and visionary enterprises with ultra-fast web architectures 
@@ -123,8 +122,8 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
 
             <GlassCard color="pink" hover={true} style={{ padding: '2.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <Sparkles size={28} color="#f472b6" />
-                <h3 style={{ fontSize: '1.5rem', color: '#ffffff' }}>Our Future Vision</h3>
+                <Sparkles size={28} color="var(--accent-pink)" />
+                <h3 style={{ fontSize: '1.5rem', color: 'var(--text-highlight)' }}>Our Future Vision</h3>
               </div>
               <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', fontSize: '1rem' }}>
                 A digital universe where software is fluid, luminous, and instantaneous—where complex AI agents 
@@ -136,7 +135,7 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
           {/* Core Values */}
           <div className="section-header">
             <div className="section-tag">Guiding Principles</div>
-            <h2 className="section-title">What Powers Aura Nexus</h2>
+            <h2 className="section-title">What Powers Aura Atelier</h2>
           </div>
 
           <div className="values-grid">
@@ -147,7 +146,7 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
                   <div className={`value-icon stat-icon--${v.color}`}>
                     <Icon size={22} />
                   </div>
-                  <h4 style={{ fontSize: '1.2rem', color: '#ffffff', marginBottom: '0.5rem' }}>{v.title}</h4>
+                  <h4 style={{ fontSize: '1.2rem', color: 'var(--text-highlight)', marginBottom: '0.5rem' }}>{v.title}</h4>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6' }}>{v.desc}</p>
                 </GlassCard>
               );
@@ -170,7 +169,7 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
                 <div className="timeline-dot" />
                 <GlassCard hover={true} className="timeline-content">
                   <Badge variant="cyan" style={{ marginBottom: '0.5rem' }}>{m.year}</Badge>
-                  <h4 style={{ fontSize: '1.25rem', color: '#ffffff', marginBottom: '0.5rem' }}>{m.title}</h4>
+                  <h4 style={{ fontSize: '1.25rem', color: 'var(--text-highlight)', marginBottom: '0.5rem' }}>{m.title}</h4>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>{m.desc}</p>
                 </GlassCard>
               </div>
@@ -194,7 +193,7 @@ export default function AboutUs({ onNavigate, onOpenConsultModal }) {
                 <div className="team-avatar-box">
                   <span>{member.avatar}</span>
                 </div>
-                <h4 className="team-name">{member.name}</h4>
+                <h4 className="team-name" style={{ color: 'var(--text-highlight)' }}>{member.name}</h4>
                 <div className="team-role">{member.role}</div>
                 <p className="team-bio">{member.bio}</p>
                 <div style={{ display: 'flex', gap: '0.6rem' }}>
