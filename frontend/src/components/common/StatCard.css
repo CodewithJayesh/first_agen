@@ -1,7 +1,12 @@
+/* ==========================================================================
+   SPATIAL STAT CARD — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY GLASSMORPHISM WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .stat-card {
-  padding: 1.5rem;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .stat-card-header {
@@ -12,67 +17,87 @@
 }
 
 .stat-icon-wrapper {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-md);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(8px);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
 }
 
+.stat-card:hover .stat-icon-wrapper {
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* Icon Pigment Themes */
+.stat-icon--amber {
+  color: var(--oil-gold-bright);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
 .stat-icon--cyan {
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: var(--accent-cyan);
+  color: var(--oil-lapis-bright);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
 }
-
 .stat-icon--indigo {
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.3);
   color: var(--accent-indigo);
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.4);
 }
-
 .stat-icon--pink {
-  background: rgba(236, 72, 153, 0.1);
-  border: 1px solid rgba(236, 72, 153, 0.3);
-  color: var(--accent-pink);
+  color: var(--oil-vermilion);
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.4);
+}
+.stat-icon--emerald {
+  color: var(--accent-emerald);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.4);
 }
 
 .stat-trend {
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.3rem;
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.25rem 0.55rem;
+  padding: 0.3rem 0.75rem;
   border-radius: var(--radius-full);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
+  backdrop-filter: var(--glass-blur);
 }
 
 .stat-trend--pos {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
   color: var(--accent-emerald);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.3);
 }
 
 .stat-trend--neg {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
   color: #f87171;
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
 }
 
 .stat-value {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-family: var(--font-display);
-  font-size: 2.25rem;
   font-weight: 800;
-  color: var(--text-highlight);
+  color: #ffffff;
   line-height: 1.1;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
   letter-spacing: -0.02em;
 }
 
+[data-theme="light"] .stat-value {
+  color: #1c1917;
+}
+
 .stat-label {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   font-weight: 500;
 }

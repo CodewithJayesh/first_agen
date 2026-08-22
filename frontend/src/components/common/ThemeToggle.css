@@ -1,9 +1,15 @@
+/* ==========================================================================
+   SPATIAL THEME TOGGLE — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .theme-toggle-btn {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--glass-bg-subtle);
-  border: 1px solid var(--glass-border);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   color: var(--text-main);
   display: flex;
   align-items: center;
@@ -18,11 +24,11 @@
 }
 
 .theme-toggle-btn:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
+  background: var(--glass-0-bg-hover);
+  border-color: #ffffff;
   color: var(--text-highlight);
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
 }
 
 .theme-toggle-btn:active {
@@ -37,11 +43,11 @@
 }
 
 .theme-icon--sun {
-  color: #f59e0b;
-  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+  color: var(--oil-gold-bright);
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.65));
 }
 
 .theme-icon--moon {
-  color: #38bdf8;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  color: var(--oil-lapis-bright);
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
 }

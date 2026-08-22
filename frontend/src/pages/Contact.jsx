@@ -6,7 +6,6 @@ import {
   MessageSquare, 
   Send, 
   ChevronDown, 
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 import Badge from '../components/common/Badge';
@@ -28,26 +27,26 @@ export default function Contact() {
 
   const contactInfo = [
     {
-      title: 'Email Engineering Team',
-      desc: 'contact@auranexus.io',
+      title: 'Email Studio Team',
+      desc: 'contact@auraatelier.io',
       icon: Mail,
       color: 'cyan'
     },
     {
-      title: 'Global Innovation Hub',
-      desc: '742 Cyber Parkway, Suite 900, San Francisco, CA',
+      title: 'Spatial Studio & Innovation Hub',
+      desc: '742 Spatial Arts Parkway, Suite 900, San Francisco, CA',
       icon: MapPin,
-      color: 'indigo'
+      color: 'amber'
     },
     {
-      title: 'Direct Telephony Line',
+      title: 'Direct Studio Line',
       desc: '+1 (800) 555-AURA (9:00 AM - 6:00 PM EST)',
       icon: Phone,
       color: 'pink'
     },
     {
-      title: 'Discord Community & Support',
-      desc: 'discord.gg/aura-nexus (24/7 Developer Community)',
+      title: 'Community & Atelier Support',
+      desc: 'discord.gg/aura-atelier (24/7 Developer Community)',
       icon: MessageSquare,
       color: 'purple'
     }

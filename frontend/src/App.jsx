@@ -6,6 +6,7 @@ import BackgroundOrbs from './components/common/BackgroundOrbs';
 import ScrollToTop from './components/common/ScrollToTop';
 import Modal from './components/common/Modal';
 import Button from './components/common/Button';
+import GestureController from './components/gesture/GestureController';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import Services from './pages/Services';
@@ -33,7 +34,7 @@ export default function App() {
   const [consultForm, setConsultForm] = useState({
     name: '',
     email: '',
-    serviceInterest: 'Full-Stack React Engineering',
+    serviceInterest: 'Spatial React Architecture',
     notes: ''
   });
 
@@ -56,7 +57,7 @@ export default function App() {
       setConsultForm({
         name: '',
         email: '',
-        serviceInterest: 'Full-Stack React Engineering',
+        serviceInterest: 'Spatial React Architecture',
         notes: ''
       });
     }, 2500);
@@ -66,6 +67,9 @@ export default function App() {
     <div className="app-layout">
       {/* Dynamic Ambient Aurora Canvas & Orbs */}
       <BackgroundOrbs />
+
+      {/* Spatial Vision HUD Optical Reticle & Controls */}
+      <GestureController />
 
       {/* Auto Scroll To Top on Route Transition */}
       <ScrollToTop />
@@ -92,11 +96,11 @@ export default function App() {
       {/* Frosted Multi-Column Footer */}
       <Footer />
 
-      {/* Global Quick Nexus Consultation Modal */}
+      {/* Global Quick Atelier Consultation Modal */}
       <Modal
         isOpen={isConsultModalOpen}
         onClose={() => setIsConsultModalOpen(false)}
-        title="✨ Launch Nexus Project Suite"
+        title="✨ Initialize Spatial Atelier Architecture"
       >
         {consultSubmitted ? (
           <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>

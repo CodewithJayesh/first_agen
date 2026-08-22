@@ -41,7 +41,7 @@ export default function Header({
             <Compass size={20} />
           </div>
           <div className="brand-name">
-            AURA <span>//</span> NEXUS
+            AURA <span>//</span> ATELIER
           </div>
         </Link>
 
@@ -78,7 +78,7 @@ export default function Header({
             onClick={onOpenConsultModal}
             id="header-cta-btn"
           >
-            Launch Nexus
+            Spatial Atelier
           </Button>
 
           <button 
@@ -126,7 +126,7 @@ export default function Header({
                 onOpenConsultModal();
               }}
             >
-              Launch Nexus
+              Spatial Atelier
             </Button>
           </div>
         </div>

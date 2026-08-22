@@ -1,14 +1,29 @@
+/* ==========================================================================
+   SPATIAL GLASS CARD — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .glass-card {
   position: relative;
-  background: var(--glass-bg-subtle);
+  /* Strict 0 Opacity Base */
+  background: var(--glass-0-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 1.85rem;
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
   overflow: hidden;
   box-shadow: var(--glass-shadow);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.glass-card-content {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
 }
 
 /* 0 Opacity completely transparent variant */
@@ -16,61 +31,89 @@
   background: transparent;
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  border: var(--glass-border-white);
 }
 
 /* Highlighted subtle variant */
 .glass-card--highlight {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
+  background: var(--glass-0-bg-hover);
+  border: var(--glass-border-white);
 }
 
-/* Gradient accent borders */
+/* Accent Edge Glow Variations (Bright Oil Pigments) */
+.glass-card--amber {
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(250, 204, 21, 0.2);
+}
 .glass-card--cyan {
-  border-color: var(--glass-border-cyan);
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(56, 189, 248, 0.2);
 }
 .glass-card--indigo {
-  border-color: var(--glass-border-active);
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(129, 140, 248, 0.2);
 }
 .glass-card--pink {
-  border-color: var(--glass-border-pink);
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(244, 63, 94, 0.2);
+}
+.glass-card--purple {
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(192, 132, 252, 0.2);
+}
+.glass-card--emerald {
+  box-shadow: var(--glass-shadow), 0 0 22px rgba(52, 211, 153, 0.2);
 }
 
 /* Interactive Hover States */
 .glass-card--hover:hover {
-  transform: translateY(-5px);
-  border-color: var(--glass-border-hover);
-  background: var(--glass-bg-hover);
+  background: var(--glass-0-bg-hover);
   box-shadow: 
-    0 14px 35px -5px rgba(0, 0, 0, 0.15),
-    var(--glow-indigo);
+    0 24px 50px -10px rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px #ffffff,
+    var(--glow-amber);
+  border-color: #ffffff;
+}
+
+.glass-card--hover.glass-card--amber:hover {
+  box-shadow: 
+    0 24px 50px -10px rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px #ffffff,
+    var(--glow-amber);
 }
 
 .glass-card--hover.glass-card--cyan:hover {
-  border-color: var(--accent-cyan);
   box-shadow: 
-    0 14px 35px -5px rgba(0, 0, 0, 0.15),
+    0 24px 50px -10px rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px #ffffff,
     var(--glow-cyan);
 }
 
 .glass-card--hover.glass-card--pink:hover {
-  border-color: var(--accent-pink);
   box-shadow: 
-    0 14px 35px -5px rgba(0, 0, 0, 0.15),
+    0 24px 50px -10px rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px #ffffff,
     var(--glow-pink);
 }
 
-/* Subtle top shine reflection line */
+.glass-card--hover.glass-card--indigo:hover {
+  box-shadow: 
+    0 24px 50px -10px rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px #ffffff,
+    var(--glow-indigo);
+}
+
+/* Specular Gleam Tracker Following Pointer */
+.glass-card-gleam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Crystalline Top Rim Reflection */
 .glass-card-sheen {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
-  pointer-events: none;
-}
-
-[data-theme="light"] .glass-card-sheen {
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+  pointer-events: none;
 }

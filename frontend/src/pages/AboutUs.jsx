@@ -1,22 +1,18 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { 
   Eye, 
   Zap, 
   Bot, 
   ShieldCheck, 
   Target, 
-  Sparkles, 
-  Award
+  Sparkles
 } from 'lucide-react';
 import { GithubIcon, TwitterIcon, LinkedinIcon } from '../components/common/SocialIcons';
 import Badge from '../components/common/Badge';
 import GlassCard from '../components/common/GlassCard';
-import Button from '../components/common/Button';
 import './AboutUs.css';
 
-export default function AboutUs({ onOpenConsultModal }) {
-  const navigate = useNavigate();
+export default function AboutUs() {
 
   const values = [
     {
@@ -58,8 +54,8 @@ export default function AboutUs({ onOpenConsultModal }) {
     },
     {
       year: '2026',
-      title: 'Aura Nexus 2.0 Global Scale',
-      desc: 'Rolled out next-generation 0-opacity glass visual computing design with automated full-stack generation.'
+      title: 'Aura Atelier Spatial Computing Scale',
+      desc: 'Rolled out next-generation 0-opacity glass visual computing design with bright oil paint 60-30-10 color harmony.'
     }
   ];
 
@@ -139,7 +135,7 @@ export default function AboutUs({ onOpenConsultModal }) {
           {/* Core Values */}
           <div className="section-header">
             <div className="section-tag">Guiding Principles</div>
-            <h2 className="section-title">What Powers Aura Nexus</h2>
+            <h2 className="section-title">What Powers Aura Atelier</h2>
           </div>
 
           <div className="values-grid">
