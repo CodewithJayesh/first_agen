@@ -6,9 +6,6 @@ import {
   Layers, 
   Check, 
   ArrowRight,
-  Shield,
-  Smartphone,
-  Cpu,
   Send
 } from 'lucide-react';
 import Badge from '../components/common/Badge';
@@ -17,7 +14,7 @@ import Button from '../components/common/Button';
 import Modal from '../components/common/Modal';
 import './Services.css';
 
-export default function Services({ onNavigate, onOpenConsultModal }) {
+export default function Services({ onOpenConsultModal }) {
   const [selectedService, setSelectedService] = useState(null);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -83,27 +80,27 @@ export default function Services({ onNavigate, onOpenConsultModal }) {
 
   const pricingTiers = [
     {
-      name: 'Starter Nexus',
+      name: 'Starter Atelier',
       price: '$2,499',
       period: '/project',
       desc: 'Ideal for modern startups launching a high-impact MVP or product prototype.',
       features: [
-        'React + Vite Frontend Scaffolding',
-        'Complete Glassmorphism Component Suite',
+        'React + Vite Spatial Architecture',
+        'Complete 0-Opacity Glass Component Suite',
         'Express REST Backend Integration',
-        'Up to 5 Custom High-Conversion Pages',
+        'Up to 5 Custom Spatial Pages',
         'SEO & Performance Optimization'
       ],
       popular: false,
-      color: 'cyan'
+      color: 'amber'
     },
     {
-      name: 'Enterprise Scale',
+      name: 'Spatial Enterprise Scale',
       price: '$5,999',
       period: '/project',
       desc: 'Full-fledged custom web ecosystem with AI agent orchestration and cloud backend.',
       features: [
-        'Everything in Starter Nexus',
+        'Everything in Starter Atelier',
         'Autonomous Multi-Agent AI Integration',
         'Full REST API + Real-Time WebSockets',
         '10+ Custom Modular Pages & Dashboards',
@@ -111,7 +108,7 @@ export default function Services({ onNavigate, onOpenConsultModal }) {
         'Dedicated 24/7 Priority Support'
       ],
       popular: true,
-      color: 'indigo'
+      color: 'cyan'
     },
     {
       name: 'Custom Ecosystem',
@@ -194,11 +191,11 @@ export default function Services({ onNavigate, onOpenConsultModal }) {
                     {s.tags.map((t, i) => (
                       <span key={i} style={{ 
                         fontSize: '0.75rem', 
-                        padding: '0.2rem 0.6rem', 
-                        background: 'rgba(255,255,255,0.03)', 
-                        border: '1px solid rgba(255,255,255,0.08)',
+                        padding: '0.25rem 0.65rem', 
+                        background: 'transparent', 
+                        border: '1.5px solid rgba(255,255,255,1)',
                         borderRadius: 'var(--radius-full)',
-                        color: 'var(--text-muted)'
+                        color: 'var(--text-highlight)'
                       }}>
                         {t}
                       </span>

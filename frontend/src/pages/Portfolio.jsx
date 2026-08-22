@@ -1,29 +1,27 @@
 import React, { useState } from 'react';
 import { 
-  Briefcase, 
   ExternalLink, 
   Sparkles, 
   TrendingUp, 
-  Layers, 
-  CheckCircle2, 
-  Code,
-  Check
+  CheckCircle2
 } from 'lucide-react';
 import Badge from '../components/common/Badge';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
 import Modal from '../components/common/Modal';
+import { PortfolioCardSkeleton } from '../components/common/Skeleton';
 import './Portfolio.css';
 
-export default function Portfolio({ onNavigate, onOpenConsultModal }) {
+export default function Portfolio({ onOpenConsultModal }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeProject, setActiveProject] = useState(null);
+  const [isFiltering, setIsFiltering] = useState(false);
 
   const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'web', label: 'Web Systems' },
-    { id: 'ai', label: 'AI Agent Suites' },
-    { id: 'cloud', label: 'Cloud Infrastructure' }
+    { id: 'all', label: 'All Works' },
+    { id: 'web', label: 'Spatial Web' },
+    { id: 'ai', label: 'Autonomous AI' },
+    { id: 'cloud', label: 'Edge Mesh Cloud' }
   ];
 
   const projects = [
@@ -31,7 +29,7 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
       id: 1,
       title: 'Nebula Cloud Telemetry',
       category: 'cloud',
-      categoryLabel: 'Cloud Platform',
+      categoryLabel: 'Edge Mesh Cloud',
       icon: '🌌',
       color: 'cyan',
       desc: 'Distributed real-time cluster monitoring platform streaming metrics from 50,000+ nodes with sub-50ms glass charts.',
@@ -47,7 +45,7 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
     },
     {
       id: 2,
-      title: 'Aura AI Multi-Agent Studio',
+      title: 'Aura AI Multi-Agent Atelier',
       category: 'ai',
       categoryLabel: 'Autonomous AI',
       icon: '🧠',
@@ -67,9 +65,9 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
       id: 3,
       title: 'Luminary Quantum FinTech Core',
       category: 'web',
-      categoryLabel: 'Web System',
+      categoryLabel: 'Spatial Web',
       icon: '⚡',
-      color: 'indigo',
+      color: 'amber',
       desc: 'Institutional cryptocurrency and high-frequency asset trading terminal with zero-latency order routing and transparent risk analysis.',
       metric: '$250M+ Daily Volume',
       tech: ['React', 'Vite', 'Express', 'Redis', 'Tailored CSS'],
@@ -78,32 +76,32 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
         timeline: '5 Months',
         challenge: 'Creating a high-frequency financial interface with instantaneous trade book updates.',
         solution: 'Engineered lightweight transparent React state hooks and optimized binary serialization.',
-        results: ['Processed $250M+ daily volume without hiccup', 'Lighthouse 100 on desktop & mobile', '0.00% execution slippage']
+        results: ['Zero dropped frames under peak market load', 'Executed 2.4M transactions daily', 'Client NPS score rose to 94']
       }
     },
     {
       id: 4,
-      title: 'Hyperion Spatial 3D Portal',
+      title: 'VoxelSpatial 3D Model Explorer',
       category: 'web',
-      categoryLabel: 'Web System',
-      icon: '🪐',
-      color: 'purple',
-      desc: 'Interactive 3D architectural visualizer allowing real estate developers to inspect digital twins with glass UI overlays.',
+      categoryLabel: 'Spatial Web',
+      icon: '🕶️',
+      color: 'amber',
+      desc: 'Spatial visualizer rendering millions of polygonal point clouds directly inside browser viewports with zero plugins.',
       metric: '60 FPS Ultra-Smooth',
-      tech: ['Three.js', 'React', 'Vite', 'Vanilla CSS', 'WebGL'],
+      tech: ['React', 'Three.js', 'WebGPU', 'Vite', 'Node.js'],
       details: {
         client: 'Hyperion Urban Dynamics',
         timeline: '2.5 Months',
         challenge: 'Overlaying responsive HUD glass controls over complex 3D digital model environments.',
-        solution: 'Engineered backdrop blur shader shaders with hardware acceleration.',
+        solution: 'Engineered backdrop blur shaders with hardware acceleration.',
         results: ['Maintained consistent 60 FPS on mobile devices', 'Increased buyer engagement time by 320%']
       }
     },
     {
       id: 5,
-      title: 'Pulse CyberSec Radar',
+      title: 'Pulse Sentinel Cloud Radar',
       category: 'cloud',
-      categoryLabel: 'Cloud Infrastructure',
+      categoryLabel: 'Edge Mesh Cloud',
       icon: '🛡️',
       color: 'cyan',
       desc: 'Zero-trust intrusion detection and automated threat remediation suite for modern hybrid cloud architectures.',
@@ -121,7 +119,7 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
       id: 6,
       title: 'OmniCommerce Global Edge',
       category: 'web',
-      categoryLabel: 'Web System',
+      categoryLabel: 'Spatial Web',
       icon: '💎',
       color: 'pink',
       desc: 'Headless global luxury e-commerce engine with sub-second page transitions, dynamic currency conversion, and AI recommendations.',
@@ -137,6 +135,15 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
     }
   ];
 
+  const handleFilterChange = (catId) => {
+    if (catId === activeCategory) return;
+    setIsFiltering(true);
+    setActiveCategory(catId);
+    setTimeout(() => {
+      setIsFiltering(false);
+    }, 450);
+  };
+
   const filteredProjects = activeCategory === 'all' 
     ? projects 
     : projects.filter(p => p.category === activeCategory);
@@ -146,16 +153,16 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
       {/* Hero */}
       <section className="portfolio-hero">
         <div className="container">
-          <Badge variant="pink" dot={true} style={{ marginBottom: '1.25rem' }}>
-            Proven Track Record
+          <Badge variant="amber" dot={true} style={{ marginBottom: '1.25rem' }}>
+            Proven Atelier Track Record
           </Badge>
           <h1 className="section-title">
             Featured Engineering & <br />
-            <span className="text-gradient">Production Case Studies</span>
+            <span className="text-gradient">Spatial Atelier Case Studies</span>
           </h1>
           <p className="section-desc" style={{ maxWidth: '720px', margin: '0 auto' }}>
-            Explore a curated selection of full-stack web applications, AI agent systems, 
-            and transparent glass architectures we have delivered.
+            Explore a curated selection of full-stack spatial web applications, autonomous AI agent systems, 
+            and 0-opacity crystalline glass architectures we have delivered.
           </p>
         </div>
       </section>
@@ -168,63 +175,71 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
               <button
                 key={cat.id}
                 className={`filter-pill-btn ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => handleFilterChange(cat.id)}
               >
                 {cat.label}
               </button>
             ))}
           </div>
 
-          {/* Grid */}
-          <div className="portfolio-grid">
-            {filteredProjects.map((p) => (
-              <GlassCard key={p.id} color={p.color} hover={true} className="project-card">
-                <div className="project-preview-box">
-                  <span className="project-graphic-icon">{p.icon}</span>
-                </div>
-
-                <div className="project-body">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                    <Badge variant={p.color} dot={false}>{p.categoryLabel}</Badge>
-                    <span className="project-metric-pill" style={{ margin: 0 }}>
-                      <TrendingUp size={13} />
-                      {p.metric}
-                    </span>
+          {/* Grid or Skeletons */}
+          {isFiltering ? (
+            <div className="portfolio-grid">
+              <PortfolioCardSkeleton />
+              <PortfolioCardSkeleton />
+              <PortfolioCardSkeleton />
+            </div>
+          ) : (
+            <div className="portfolio-grid">
+              {filteredProjects.map((p) => (
+                <GlassCard key={p.id} color={p.color} hover={true} className="project-card">
+                  <div className="project-preview-box">
+                    <span className="project-graphic-icon">{p.icon}</span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.35rem', color: '#ffffff', marginBottom: '0.6rem' }}>{p.title}</h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', marginBottom: '1.25rem', flexGrow: 1 }}>
-                    {p.desc}
-                  </p>
-
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
-                    {p.tech.map((t, idx) => (
-                      <span key={idx} style={{ 
-                        fontSize: '0.75rem', 
-                        padding: '0.2rem 0.55rem', 
-                        background: 'rgba(255,255,255,0.03)', 
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        borderRadius: 'var(--radius-full)',
-                        color: 'var(--text-muted)'
-                      }}>
-                        {t}
+                  <div className="project-body">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                      <Badge variant={p.color} dot={false}>{p.categoryLabel}</Badge>
+                      <span className="project-metric-pill" style={{ margin: 0 }}>
+                        <TrendingUp size={13} />
+                        {p.metric}
                       </span>
-                    ))}
-                  </div>
+                    </div>
 
-                  <Button 
-                    variant="glass" 
-                    size="sm" 
-                    icon={ExternalLink} 
-                    iconPosition="right"
-                    onClick={() => setActiveProject(p)}
-                  >
-                    Inspect Architecture
-                  </Button>
-                </div>
-              </GlassCard>
-            ))}
-          </div>
+                    <h3 style={{ fontSize: '1.35rem', color: '#ffffff', marginBottom: '0.6rem' }}>{p.title}</h3>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', marginBottom: '1.25rem', flexGrow: 1 }}>
+                      {p.desc}
+                    </p>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
+                      {p.tech.map((t, idx) => (
+                        <span key={idx} style={{ 
+                          fontSize: '0.75rem', 
+                          padding: '0.2rem 0.65rem', 
+                          background: 'var(--glass-0-bg)', 
+                          border: 'var(--glass-border-white)',
+                          borderRadius: 'var(--radius-full)',
+                          color: 'var(--text-highlight)'
+                        }}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <Button 
+                      variant="glass" 
+                      size="sm" 
+                      icon={ExternalLink} 
+                      iconPosition="right"
+                      onClick={() => setActiveProject(p)}
+                    >
+                      Inspect Architecture
+                    </Button>
+                  </div>
+                </GlassCard>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -260,7 +275,7 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
               <h4 style={{ color: '#ffffff', fontSize: '1.05rem', marginBottom: '0.6rem' }}>Impact & Quantified Results</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {activeProject.details.results.map((res, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: '#cbd5e1' }}>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-highlight)' }}>
                     <CheckCircle2 size={16} color="#34d399" />
                     <span>{res}</span>
                   </div>
@@ -268,7 +283,7 @@ export default function Portfolio({ onNavigate, onOpenConsultModal }) {
               </div>
             </div>
 
-            <div style={{ paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div style={{ paddingTop: '1.25rem', borderTop: 'var(--glass-border-white)', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
               <Button variant="glass" size="sm" onClick={() => setActiveProject(null)}>
                 Close
               </Button>

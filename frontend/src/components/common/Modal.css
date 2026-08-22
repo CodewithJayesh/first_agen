@@ -1,9 +1,14 @@
+/* ==========================================================================
+   SPATIAL MODAL SYSTEM — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7, 8, 13, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(6, 10, 20, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -13,22 +18,24 @@
 }
 
 [data-theme="light"] .modal-backdrop {
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(15, 23, 42, 0.4);
 }
 
 .modal-container {
   width: 100%;
   max-width: 600px;
   background: var(--glass-modal-bg);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   border-radius: var(--radius-xl);
   box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.35),
-    var(--glow-indigo);
+    0 30px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 0 1.5px #ffffff,
+    var(--glow-amber);
   overflow: hidden;
-  animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modalScaleUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
 
@@ -36,50 +43,56 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5rem 1.75rem;
-  border-bottom: 1px solid var(--glass-border);
+  padding: 1.5rem 1.85rem;
+  border-bottom: var(--glass-border-white);
+  background: var(--glass-0-bg);
 }
 
 .modal-title {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-highlight);
+  letter-spacing: -0.01em;
 }
 
 .modal-close-btn {
-  background: var(--glass-bg-subtle);
-  border: 1px solid var(--glass-border);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   color: var(--text-muted);
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  backdrop-filter: var(--glass-blur);
 }
 
 .modal-close-btn:hover {
-  background: var(--glass-bg-hover);
+  background: var(--glass-0-bg-hover);
   color: var(--text-highlight);
-  border-color: var(--glass-border-hover);
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+  transform: rotate(90deg);
 }
 
 .modal-body {
-  padding: 1.75rem;
+  padding: 2rem;
   max-height: 70vh;
   overflow-y: auto;
 }
 
 .modal-footer {
-  padding: 1.25rem 1.75rem;
-  border-top: 1px solid var(--glass-border);
+  padding: 1.25rem 1.85rem;
+  border-top: var(--glass-border-white);
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 1rem;
-  background: var(--glass-bg-ultra);
+  background: var(--glass-0-bg);
 }
 
 @keyframes modalFadeIn {

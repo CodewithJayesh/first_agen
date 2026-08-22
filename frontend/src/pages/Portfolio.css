@@ -1,6 +1,10 @@
-/* Portfolio Page Styling */
+/* ==========================================================================
+   SPATIAL PORTFOLIO & CASE STUDIES — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY GLASSMORPHISM WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .portfolio-hero {
-  padding-top: 10rem;
+  padding-top: 10.5rem;
   padding-bottom: 4rem;
   text-align: center;
 }
@@ -9,42 +13,51 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
-  margin-bottom: 3.5rem;
+  margin-bottom: 4rem;
 }
 
 .filter-pill-btn {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
   color: var(--text-muted);
-  padding: 0.5rem 1.2rem;
+  padding: 0.55rem 1.35rem;
   border-radius: var(--radius-full);
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .filter-pill-btn:hover {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: #ffffff;
+  background: var(--glass-0-bg-hover);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
 }
 
 .filter-pill-btn.active {
   color: #ffffff;
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.5);
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
-  font-weight: 600;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.35) 0%, rgba(245, 158, 11, 0.15) 100%);
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.45);
+  font-weight: 700;
+}
+
+[data-theme="light"] .filter-pill-btn.active {
+  color: #1c1917;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35) 0%, rgba(250, 204, 21, 0.2) 100%);
 }
 
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .project-card {
@@ -55,29 +68,30 @@
 }
 
 .project-preview-box {
-  height: 200px;
+  height: 210px;
   width: 100%;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15), rgba(7, 8, 13, 0.8));
+  background: radial-gradient(circle at center, rgba(250, 204, 21, 0.14), rgba(6, 10, 20, 0.72));
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  /* Strict 1.5px Solid White Border */
+  border-bottom: var(--glass-border-white);
 }
 
 .project-graphic-icon {
-  font-size: 3.5rem;
-  filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.6));
+  font-size: 3.8rem;
+  filter: drop-shadow(0 0 25px rgba(250, 204, 21, 0.6));
   transition: transform 0.4s ease;
 }
 
 .project-card:hover .project-graphic-icon {
-  transform: scale(1.15) rotate(-5deg);
+  transform: scale(1.18) rotate(-6deg);
 }
 
 .project-body {
-  padding: 1.75rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -86,20 +100,31 @@
 .project-metric-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  padding: 0.25rem 0.65rem;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
+  padding: 0.3rem 0.75rem;
   border-radius: var(--radius-full);
-  margin-bottom: 1rem;
-  width: fit-content;
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
 }
 
-@media (max-width: 600px) {
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
+/* Modal Internal Details Styles */
+.modal-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.modal-info-tile {
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  backdrop-filter: var(--glass-blur);
 }

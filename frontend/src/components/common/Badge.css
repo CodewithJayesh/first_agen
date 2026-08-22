@@ -1,21 +1,34 @@
+/* ==========================================================================
+   SPATIAL BADGE SYSTEM — BRIGHT OIL PAINT PALETTE (60-30-10)
+   0-OPACITY GLASSMORPHISM WITH 1.5PX SOLID WHITE BORDER
+   ========================================================================== */
+
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.95rem;
   border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 0.03em;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--glass-0-bg);
+  /* Strict 1.5px Solid White Border */
+  border: var(--glass-border-white);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: all 0.25s ease;
+  white-space: nowrap;
   width: fit-content;
 }
 
+.badge:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
 .badge-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   position: relative;
 }
@@ -36,48 +49,64 @@
   100% { transform: scale(1); opacity: 0; }
 }
 
-/* Badge Color Themes (Ultra transparent 0-opacity look) */
+/* 1. Bright Cadmium Sun Gold & Amber */
+.badge--amber {
+  color: var(--oil-gold-bright);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+.badge--amber .badge-dot {
+  background: var(--oil-gold-bright);
+  box-shadow: 0 0 8px var(--oil-gold-bright);
+}
+
+/* 2. Bright Cobalt Azure & Lapis */
 .badge--cyan {
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: #67e8f9;
+  color: var(--oil-lapis-bright);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
 }
 .badge--cyan .badge-dot {
-  background: #22d3ee;
+  background: var(--oil-lapis-bright);
+  box-shadow: 0 0 8px var(--oil-lapis-bright);
 }
 
+/* 3. Royal Indigo & Amethyst */
 .badge--indigo {
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #a5b4fc;
+  color: var(--accent-indigo);
+  box-shadow: 0 0 14px rgba(129, 140, 248, 0.4);
 }
 .badge--indigo .badge-dot {
-  background: #818cf8;
+  background: var(--accent-indigo);
+  box-shadow: 0 0 8px var(--accent-indigo);
 }
 
+/* 4. Bright Titian Vermilion */
 .badge--pink {
-  background: rgba(236, 72, 153, 0.08);
-  border: 1px solid rgba(236, 72, 153, 0.3);
-  color: #f472b6;
+  color: var(--oil-vermilion);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.4);
 }
 .badge--pink .badge-dot {
-  background: #ec4899;
+  background: var(--oil-vermilion);
+  box-shadow: 0 0 8px var(--oil-vermilion);
 }
 
+/* 5. Bright Viridian Emerald */
 .badge--emerald {
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  color: var(--accent-emerald);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
 }
 .badge--emerald .badge-dot {
-  background: #10b981;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
 }
 
+/* 6. Neutral Crystal */
+.badge--neutral,
 .badge--glass {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-muted);
+  color: var(--text-highlight);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
 }
+.badge--neutral .badge-dot,
 .badge--glass .badge-dot {
-  background: #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 0 6px #ffffff;
 }
